@@ -1,0 +1,39 @@
+---
+name: bootstrap-huck
+description: Creates a new {Podlet | Layout | Plain} Huck project
+allowed-tools: Read, Grep, Glob, Bash
+allowed-paths: ./references/**
+version: 0.0.1
+license: MIT
+---
+
+## When to use
+
+When creating a new Huck project, either in an existing monorepo or as a standalone repository.
+
+## Steps
+
+1. **Gather user input** - Ask the user for:
+    - Project type: Podlet, Layout, or Plain
+        Do NOT ask the user this question if they specified it in the prompt - e.g. if they asked for a "new Huck Podlet"
+    - Project name (suggest ONE name, but allow custom input)
+    - Destination folder (offer current folder or a new folder based on project name)
+    - Package manager: `npm` or `pnpm` (only these two options)
+
+2. **Scaffold the project**
+   - Copy the appropriate scaffold files from `./references/{type}/scaffold/` to the destination folder
+
+3. **Apply common configuration**
+   - Follow `./references/common/DIRECTIONS.md` to configure package.json and install dependencies
+
+4. **Apply type-specific configuration**
+   - Follow `./references/{type}/DIRECTIONS.md` for any additional setup
+
+5. **Install dependencies**
+   - Run the package manager install command
+
+## References
+
+- ./references/common/DIRECTIONS.md -- Common steps for all Huck projects
+- ./references/podlet/DIRECTIONS.md -- For bootstrapping a new Huck Podlet
+- ./references/layout/DIRECTIONS.md -- For bootstrapping a new Huck Layout
