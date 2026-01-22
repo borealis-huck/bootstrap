@@ -1,6 +1,7 @@
 interface CreateConfigOpts {
   adId: number;
 }
+
 interface ClientConfig extends CreateConfigOpts {
   // Inherited from Huck
   env: string;

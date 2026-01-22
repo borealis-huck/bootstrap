@@ -37,3 +37,4 @@ When creating a new Huck project, either in an existing monorepo or as a standal
 - ./references/common/DIRECTIONS.md -- Common steps for all Huck projects
 - ./references/podlet/DIRECTIONS.md -- For bootstrapping a new Huck Podlet
 - ./references/layout/DIRECTIONS.md -- For bootstrapping a new Huck Layout
+- ./references/plain/DIRECTIONS.md -- For bootstrapping a plain Huck project (neither Podlet nor Layout)
