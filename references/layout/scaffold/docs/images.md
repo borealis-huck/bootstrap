@@ -142,6 +142,6 @@ Client-side configuration happens in `src/client/client.ts`:
 import { configure } from "@borealis/image/client";
 import "./components/confetti.js";
 
-const applicationName = "my-layout";
+const applicationName = "my-huck-layout";
 configure(applicationName);
 ```

@@ -3,8 +3,8 @@
 To get started, clone the repository and run `npm install`.
 
 ```sh
-git clone git@github.schibsted.io:my-org/my-layout.git
-cd my-layout
+git clone git@github.schibsted.io:my-org/my-huck-layout.git
+cd my-huck-layout
 npm install
 ```
 
@@ -28,13 +28,13 @@ Some setup tasks for you:
 
 ---
 
-# my-layout
+# my-huck-layout
 
-A Borealis Layout application
+A Huck Layout application.
 
 ## Documentation
 
-Run `npm run docs` or [read it on Backstage](https://backstage.nmp.tech/docs/default/Component/my-layout).
+Run `npm run docs` or [read it on Backstage](https://backstage.nmp.tech/docs/default/Component/my-huck-layout).
 
 - [Getting started](./docs/README.md)
 - [Development](./docs/development.md)

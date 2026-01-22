@@ -37,16 +37,16 @@ Deploys are now manual. See [Rollbacks](#rollbacks) to learn how to deploy this 
 
 Something went wrong? Here's how to quickly revert a deploy using GitHub Actions.
 
-1. Go to the [Actions tab on GitHub](https://github.schibsted.io/my-org/my-layout/actions/).
+1. Go to the Actions tab on GitHub for your repository.
 2. Find the `Deploy` workflow in the list to the left.
 3. Click on the deploy you want to roll back _to_ (the last known working version).
 4. In the top right, click `Re-run jobs` and `Re-run all jobs`.
 
 ### Manual deploys
 
-If you know the [Git tag](https://github.schibsted.io/my-org/my-layout/tags/):
+If you know the Git tag:
 
-1. Go to the [Actions tab on GitHub](https://github.schibsted.io/my-org/my-layout/actions/).
+1. Go to the Actions tab on GitHub for your repository.
 2. Find the `Deploy` workflow in the list to the left. You should see a banner "This workflow has a workflow_dispatch event trigger." and a `Run workflow` button.
 3. Click the `Run workflow` button.
 4. Enter the Git tag and click the green `Run workflow` button in the popup.

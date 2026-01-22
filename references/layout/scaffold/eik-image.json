@@ -1,7 +1,0 @@
-{
-	"name": "my-layout",
-	"version": "x.x.x",
-	"server": "https://assets.finn.no",
-	"type": "image",
-	"files": "./public/images"
-}

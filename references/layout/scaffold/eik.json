@@ -1,12 +1,9 @@
 {
-	"name": "my-layout",
-	"version": "x.x.x",
-	"server": "https://assets.finn.no",
-	"type": "package",
-	"files": "./public/assets",
-	"import-map": [
-		"https://assets.finn.no/map/lit/v3",
-		"https://assets.finn.no/map/warp/v2",
-		"https://assets.finn.no/map/tracking/v1"
-	]
+  "name": "my-huck-layout",
+  "version": "x.x.x",
+  "server": "https://assets.finn.no",
+  "type": "package",
+  "files": "./public",
+  "import-map": ["https://assets.finn.no/map/react/v19", "https://assets.finn.no/map/warp/v3"],
+  "autoEikBootstrap": true
 }

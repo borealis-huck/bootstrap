@@ -31,14 +31,14 @@ environments to learn how to create and manage secrets.
 
 A thing to note is that the naming the secret is quite strict.
 
-- Aurora: the name of the secret MUST equal the name of the app (e.g. `my-layout`). The secret itself is a JSON which can contain multiple key/value pairs.
-- FINN: the names of the secrets MUST begin with the name of the app (e.g. `my-layout-`).
+- Aurora: the name of the secret MUST equal the name of the app (e.g. `my-huck-layout`). The secret itself is a JSON which can contain multiple key/value pairs.
+- FINN: the names of the secrets MUST begin with the name of the app (e.g. `my-huck-layout-`).
 
 If your app deploys both to Aurora and to FINN, the keys in the Aurora secret should match the secret names used in FINN.
 
 ```JSON
 {
-  "my-layout-super-secret": "changeme"
+  "my-huck-layout-super-secret": "changeme"
 }
 ```
 
@@ -66,7 +66,7 @@ function getSecret(name) {
 	return value;
 }
 
-const value = getSecret("my-layout-super-secret");
+const value = getSecret("my-huck-layout-super-secret");
 ```
 
 ### Secrets on localhost
@@ -83,7 +83,7 @@ Now you can list secrets in `.env` like this:
 
 ```
 # .env
-my-layout-super-secret=changeme
+my-huck-layout-super-secret=changeme
 ```
 
 The `.env` file should not be included in Git.

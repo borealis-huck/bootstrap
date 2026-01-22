@@ -1,5 +1,5 @@
-site_name: my-layout
-repo_url: https://github.schibsted.io/my-org/my-layout
+site_name: my-huck-layout
+repo_url: https://github.schibsted.io/my-org/my-huck-layout
 edit_uri: edit/main
 plugins:
   - techdocs-core
