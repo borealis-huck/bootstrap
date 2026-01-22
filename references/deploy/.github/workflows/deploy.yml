@@ -1,0 +1,39 @@
+name: Deploy
+run-name: {% raw %}"Deploy: ${{ inputs.hash || github.event.workflow_run.head_commit.message }}"{% endraw %}
+
+permissions:
+  contents: write # to be able to create a Git tag in the repo for the deploy
+  id-token: write # to enable Artifactory login
+  issues: write # to be able to comment on issues
+  pull-requests: write # to be able to comment on pull requests
+  checks: read # to update action status
+
+# This is a reusable workflow[1]. See deploy-<brand>.yml for
+# what triggers a workflow to run, and to see what input it provides.
+#
+# [1]: https://docs.github.com/en/actions/sharing-automations/reusing-workflows
+on:
+  workflow_dispatch:
+    inputs:
+      hash:
+        description: "Which hash (Git tag from the build-step) to use - e.g. 2e3ec7a.111"
+        required: true
+        type: string
+  workflow_run:
+    workflows: [Build and push Docker image]
+    types: [completed]
+
+{% raw %}
+# Cancel a running deploy if a new workflow is queued.
+# Remove "concurrency" to let all builds and deploys complete.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+{% endraw %}
+
+jobs:
+  deploy:
+    if: {% raw %}${{ inputs.hash || github.event.workflow_run.conclusion == 'success' }}{% endraw %}
+    uses: finn/conventional-build/.github/workflows/deploy.yml@v2
+    with:
+      existing-hash: {% raw %}${{ inputs.hash }}{% endraw %}

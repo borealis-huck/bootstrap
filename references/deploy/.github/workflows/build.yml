@@ -1,0 +1,89 @@
+name: Build and push Docker image
+
+permissions:
+  actions: write # to be able to trigger the deploy workflow after pushing a Git tag
+  contents: write # to be able to create a Git tag in the repo for the deploy
+  id-token: write # to enable Artifactory login
+  issues: write # to be able to comment on issues
+  pull-requests: write # to be able to comment on pull requests
+  checks: read # to update action status
+
+# This workflow runs whenever files on the paths configured below change on the main branch.
+# See the GitHub documentation about workflow triggers[1] to customize
+# when to run this workflow.
+#
+# [1]: https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/triggering-a-workflow
+on:
+  push:
+    branches: main
+
+{% raw %}
+# Cancel a running build if a new workflow is queued.
+# Remove "concurrency" to let all builds complete.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+{% endraw %}
+
+jobs:
+  build:
+    name: Build and push Docker image to Artifactory
+    runs-on: [ubuntu, self-hosted, developer-foundations]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # See Working with Artifactory[1] in the Borealis documentation[2] to learn more
+      # about this step and how GitHub Actions works with Artifactory.
+      #
+      # [1]: https://pages.github.schibsted.io/nmp-web/borealis-docs/recipes/artifactory/#artifactory-on-github-actions
+      # [2]: https://pages.github.schibsted.io/nmp-web/borealis-docs/
+      - name: Log in to Artifactory
+        uses: sch-actions/artifactory-login@v1
+        with:
+            setup-jfrog-cli: false
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: 'https://artifactory.m10s.io/artifactory/api/npm/npm-virtual/'
+
+      - name: Install dependencies
+        run: npm ci
+        env:
+          NODE_AUTH_TOKEN: {% raw %}${{ env.ARTIFACTORY_ACCESS_TOKEN }}{% endraw %}
+
+      - name: Build
+        run: npm run build --if-present
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm test
+{% if noFrontendArtifacts %}
+{% else %}
+      # The finn/frontend-artifacts action runs the "build" run-script
+      # in your package.json
+      # It also ensures you always publish a new version of your assets.
+      # It increments the version number in eik.json without
+      # commiting the version number back to Git.
+      #
+      # See https://github.schibsted.io/finn/frontend-artifacts/tree/v2
+      - uses: finn/frontend-artifacts@v2
+        with:
+          EIK_TOKEN: {% raw %}${{ secrets.EIK_TOKEN }}{% endraw %}
+{% endif %}
+
+      - name: Build and push Docker image to Artifactory
+        uses: finn/conventional-build@v2
+        id: docker-build
+        with:
+          docker-build-args: |
+            ARTIFACTORY_NPM_SECRET={% raw %}${{ env.ARTIFACTORY_NPM_SECRET }}{% endraw %}
+
+      - name: Create Git tag and push
+        run: |
+          git tag {% raw %}${{ steps.docker-build.outputs.hash }}{% endraw %}
+          git push --tags

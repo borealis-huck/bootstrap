@@ -1,0 +1,13 @@
+name: Validate Backstage
+
+# This workflow validates Backstage-related configuration files to
+# ensure your repo and application shows up on https://backstage.nmp.tech
+# It runs whenever files on the paths configured below change on the main branch.
+on:
+  push:
+    branches: main
+    paths: ["catalog-info.yaml"]
+
+jobs:
+  validate:
+    uses: nmp-infra/backstage/.github/workflows/validate.yaml@main

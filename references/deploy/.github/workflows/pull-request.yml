@@ -1,0 +1,57 @@
+name: Pull request
+
+permissions:
+  contents: read # to be able to clone the repo
+  id-token: write # to enable Artifactory login
+  issues: write # to be able to comment on issues
+  pull-requests: write # to be able to comment on pull requests
+
+# This workflow will run when a pull request is opened or updated,
+# where the target of the PR is the main branch.
+#
+# See the GitHub documentation about workflow triggers[1] to customize
+# when to run this workflow.
+#
+# [1]: https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/triggering-a-workflow
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    # Use ubuntu-latest-no-docker for speed,
+    # since we don't need Docker in this workflow.
+    runs-on: [ubuntu-latest-no-docker, self-hosted, developer-foundations]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # See Working with Artifactory[1] in the Borealis documentation[2] to learn more
+      # about this step and how GitHub Actions works with Artifactory.
+      #
+      # [1]: https://pages.github.schibsted.io/nmp-web/borealis-docs/recipes/artifactory/#artifactory-on-github-actions
+      # [2]: https://pages.github.schibsted.io/nmp-web/borealis-docs/
+      - name: Log in to Artifactory
+        uses: sch-actions/artifactory-login@v1
+        with:
+            setup-jfrog-cli: false
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: 'https://artifactory.m10s.io/artifactory/api/npm/npm-virtual/'
+
+      - name: Install dependencies
+        run: npm ci
+        env:
+          NODE_AUTH_TOKEN: {% raw %}${{ env.ARTIFACTORY_ACCESS_TOKEN }}{% endraw %}
+
+      - name: Build
+        run: npm run build --if-present
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm test

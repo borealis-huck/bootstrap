@@ -19,6 +19,7 @@ When creating a new Huck project, either in an existing monorepo or as a standal
     - Project name (suggest ONE name, but allow custom input)
     - Destination folder (offer current folder or a new folder based on project name)
     - Package manager: `npm` or `pnpm` (only these two options)
+    - Include deployment files? (yes/no) - GitHub Actions workflows and Dockerfile for CI/CD
 
 2. **Scaffold the project**
    - Copy the appropriate scaffold files from `./references/{type}/scaffold/` to the destination folder
@@ -29,7 +30,11 @@ When creating a new Huck project, either in an existing monorepo or as a standal
 4. **Apply type-specific configuration**
    - Follow `./references/{type}/DIRECTIONS.md` for any additional setup
 
-5. **Install dependencies**
+5. **(Optional) Add deployment files**
+   - If the user chose to include deployment files, copy contents from `./references/deploy/` to the destination folder
+   - This includes GitHub Actions workflows (`.github/workflows/`) and a `Dockerfile`
+
+6. **Install dependencies**
    - Run the package manager install command
 
 ## References
@@ -38,3 +43,4 @@ When creating a new Huck project, either in an existing monorepo or as a standal
 - ./references/podlet/DIRECTIONS.md -- For bootstrapping a new Huck Podlet
 - ./references/layout/DIRECTIONS.md -- For bootstrapping a new Huck Layout
 - ./references/plain/DIRECTIONS.md -- For bootstrapping a plain Huck project (neither Podlet nor Layout)
+- ./references/deploy/ -- Optional deployment files (GitHub Actions workflows and Dockerfile)
