@@ -1,0 +1,15 @@
+site_name: my-layout
+repo_url: https://github.schibsted.io/my-org/my-layout
+edit_uri: edit/main
+plugins:
+  - techdocs-core
+  - kroki
+nav:
+  - Getting started: "README.md"
+  - Architecture: "architecture.md"
+  - Development: "development.md"
+  - Images: "images.md"
+  - Configuration: "configuration.md"
+  - Debugging: "debugging.md"
+  - Deployment: "deployment.md"
+  - Monitoring: "monitoring.md"

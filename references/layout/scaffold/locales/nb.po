@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2024-06-24 12:26+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: nb\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
+
+#. js-lingui-explicit-id
+#: src/server/render.js:45
+msgid "page.docs-links"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/server/server.js:167
+msgid "page.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/server/render.js:75
+msgid "page.signed-web-platform.alt"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/server/render.js:41
+msgid "page.suggested-next-steps.translations"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/server/render.js:38
+msgid "page.suggested-next-steps.explore"
+msgstr ""
+
+#. Greeting shown below the main heading
+#. js-lingui-explicit-id
+#: src/client/components/confetti.js:55
+msgid "sayhello.message"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/server/render.js:70
+msgid "page.signed-web-platform"
+msgstr ""
+
+#. Label for the confetti button
+#. js-lingui-explicit-id
+#: src/client/components/confetti.js:64
+msgid "sayhello.confetti"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/server/render.js:59
+msgid "page.docs-links.astro"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/server/render.js:49
+msgid "page.docs-links.borealis"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/server/render.js:64
+msgid "page.docs-links.backstage"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/server/render.js:34
+msgid "page.suggested-next-steps"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/server/render.js:54
+msgid "page.docs-links.warp"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/server/server.js:168
+msgid "page.description"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/server/render.js:28
+msgid "page.main-heading"
+msgstr ""
