@@ -3,7 +3,7 @@ import { defineConfig } from '@nmp-js/huck/config'
 export default defineConfig({
   local: {
     home: {
-      '/home': '/?adId=102',
+      '/home': '/foo?adId=102',
     },
   },
   async setup({ server }) {
