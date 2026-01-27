@@ -1,7 +1,7 @@
 ---
 name: bootstrap-huck
 description: Creates a new {Podlet | Layout | Plain} Huck project
-allowed-tools: Read, Grep, Glob, Bash
+allowed-tools: Read, Write, Edit, Grep, Glob, Bash
 allowed-paths: ./references/**
 version: 0.0.1
 license: MIT
